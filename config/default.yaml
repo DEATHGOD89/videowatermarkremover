@@ -1,0 +1,17 @@
+video:
+  quality: 23
+  codec: libx264
+  preserve_audio: true
+  output_format: mp4
+  fps: null
+
+watermark:
+  method: ffmpeg
+  position: null
+  auto_detect: true
+  detection_threshold: 0.7
+
+temp_dir: ./temp
+batch_size: 32
+num_workers: 4
+verbose: false

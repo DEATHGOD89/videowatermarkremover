@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  watermark-remover:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: watermark-remover:latest
+    container_name: watermark-remover
+    volumes:
+      - ../input:/app/input:ro
+      - ../output:/app/output
+      - ../config:/app/config
+    environment:
+      - CONFIG_PATH=/app/config/production.yaml
+      - WM_METHOD=ffmpeg
+      - VIDEO_QUALITY=23
+      - PRESERVE_AUDIO=true
+    command: ["input/video.mp4", "-o", "output/processed.mp4", "--auto-detect"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: watermark-remover-api:latest
+    container_name: watermark-remover-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../input:/app/input
+      - ../output:/app/output
+    environment:
+      - CONFIG_PATH=/app/config/production.yaml
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    command: ["uvicorn", "src.api.app:app", "--host", "0.0.0.0", "--port", "8000"]

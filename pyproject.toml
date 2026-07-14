@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "video-watermark-remover"
+version = "1.0.0"
+description = "Remove watermarks from videos using FFmpeg, OpenCV, or deep learning"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["video", "watermark", "ffmpeg", "opencv", "inpainting"]
+authors = [
+    {name = "Video Watermark Remover Team"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Video",
+]
+
+dependencies = [
+    "opencv-python>=4.8.0",
+    "ffmpeg-python>=0.2.0",
+    "numpy>=1.24.0",
+    "Pillow>=10.0.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.65.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+lama = ["torch>=2.0.0", "lama-cleaner>=0.34.0"]
+dev = ["pytest>=7.4.0", "pytest-cov>=4.1.0", "black>=23.7.0", "ruff>=0.1.0", "mypy>=1.5.0"]
+api = ["fastapi>=0.100.0", "uvicorn>=0.23.0"]
+
+[project.scripts]
+watermark-remover = "src.cli.commands:cli"
+
+[tool.black]
+line-length = 100
+target-version = ["py39", "py310", "py311"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
